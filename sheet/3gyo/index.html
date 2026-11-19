@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>3行プロンプト実践シート｜渡邉ゆうじ</title>
+<style>
+:root{
+  --bg:#ffffff; --fg:#222222; --muted:#666666;
+  --accent:#E08A3C; --accent-soft:#FBEFE2;
+  --code-bg:#F6F6F6; --line:#DDDDDD;
+  --note-bg:#FFFBF5; --note-border:#E08A3C;
+  --line-green:#06C755;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1B1B1B; --fg:#EDEDED; --muted:#A8A8A8;
+    --accent:#E8A05C; --accent-soft:#3A2A1C;
+    --code-bg:#2A2A2A; --line:#444444;
+    --note-bg:#262320; --note-border:#E8A05C;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1B1B1B; --fg:#EDEDED; --muted:#A8A8A8;
+  --accent:#E8A05C; --accent-soft:#3A2A1C;
+  --code-bg:#2A2A2A; --line:#444444;
+  --note-bg:#262320; --note-border:#E8A05C;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","BIZ UDPGothic","Noto Sans JP",sans-serif;
+  font-size:15px; line-height:1.9; font-feature-settings:"palt";
+}
+.page{max-width:760px; margin:0 auto; padding:40px 16px 64px}
+header{border-bottom:2px solid var(--accent); padding-bottom:16px; margin-bottom:24px}
+.kicker{color:var(--muted); font-size:13px; margin:0 0 6px}
+h1{font-size:26px; line-height:1.4; margin:0 0 6px}
+.sub{color:var(--muted); font-size:14px; margin:0}
+h2{font-size:20px; line-height:1.5; margin:56px 0 4px; padding-top:8px}
+h2 .num{display:inline-block; min-width:1.8em; height:1.8em; line-height:1.8em; text-align:center;
+  border-radius:50%; background:var(--accent); color:#fff; font-size:15px; margin-right:8px; vertical-align:2px}
+.what{color:var(--accent); font-weight:700; margin:0 0 16px}
+h3{font-size:16px; margin:28px 0 8px; padding-left:10px; border-left:4px solid var(--accent); line-height:1.5}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+.toc{background:var(--accent-soft); border-radius:8px; padding:16px 20px; margin:0 0 8px}
+.toc ol{margin:0; padding-left:1.6em}
+.toc li{margin:.2em 0}
+.toc a{color:var(--fg); text-decoration:none; border-bottom:1px dashed var(--accent)}
+.code{position:relative; margin:12px 0 16px}
+.code pre{margin:0; background:var(--code-bg); border:1px solid var(--line); border-radius:8px;
+  padding:14px 16px; padding-right:84px; white-space:pre-wrap; word-break:break-word;
+  font-family:inherit; font-size:14px; line-height:1.8}
+.copy{position:absolute; top:8px; right:8px; font:inherit; font-size:12px; padding:4px 10px;
+  border:1px solid var(--accent); background:var(--bg); color:var(--accent); border-radius:6px; cursor:pointer}
+.copy.done{background:var(--accent); color:#fff}
+blockquote{margin:12px 0 16px; padding:10px 16px; border-left:4px solid var(--line); background:var(--code-bg); border-radius:0 8px 8px 0}
+blockquote p{margin:0 0 .3em}
+blockquote p:last-child{margin:0}
+.phrases{list-style:none; padding:0; margin:8px 0 16px; display:flex; flex-wrap:wrap; gap:8px}
+.phrases li{background:var(--code-bg); border:1px solid var(--line); border-radius:8px; padding:6px 12px; font-size:14px}
+.table-wrap{overflow-x:auto; margin:12px 0 16px}
+table{border-collapse:collapse; width:100%; font-size:14px; line-height:1.7; min-width:520px}
+th,td{border:1px solid var(--line); padding:8px 10px; vertical-align:top; text-align:left}
+th{background:var(--accent-soft); white-space:nowrap}
+ul.tips{padding-left:1.3em}
+ul.tips li{margin:.3em 0}
+.note{background:var(--note-bg); border-left:4px solid var(--note-border); border-radius:0 8px 8px 0;
+  padding:12px 16px; margin:12px 0; font-size:14px; line-height:1.8}
+.note p:last-child{margin-bottom:0}
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:12px 0}
+.card{display:block; border:1px solid var(--line); border-radius:8px; padding:14px 16px; text-decoration:none; color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card .t{font-weight:700; display:block; margin-bottom:4px}
+.card .d{font-size:13px; color:var(--muted)}
+.soon{border:1px dashed var(--accent); border-radius:8px; padding:16px 20px; margin:12px 0}
+.end{margin-top:56px; padding:24px; border:1px solid var(--line); border-radius:8px}
+.end p:last-child{margin-bottom:0}
+.line-btn{display:inline-block; margin-top:8px; background:var(--line-green); color:#fff; font-weight:700;
+  text-decoration:none; padding:12px 24px; border-radius:999px}
+.closing{margin-top:40px; font-weight:700; line-height:2}
+footer{margin-top:40px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); padding-top:12px}
+@media print{
+  .copy,.toc,.line-btn{display:none}
+  .page{max-width:none; padding:0}
+  h2{break-after:avoid}
+  .code,.table-wrap,blockquote{break-inside:avoid}
+}
+</style>
+<script data-goatcounter="https://kujiraaiworks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <p class="kicker">渡邉ゆうじ ／ くじらAIワークス</p>
+  <h1>3行プロンプト実践シート</h1>
+  <p class="sub">決まっていないまま、AIに話しかけるための3行です。</p>
+</header>
+
+<p>このページは、登録なしでそのまま使えます。<br>下の3行を埋めて、AIに貼るだけです。</p>
+
+<!-- 1 -->
+<h2 id="sheet">使い方</h2>
+<p class="what">まず、これだけで始められます。</p>
+
+<h3>使い方は3つだけ</h3>
+<ol>
+  <li>下の3つの空欄を埋める。決まっていないところは、決まっていないまま書く。</li>
+  <li>そのままAIに貼る。書き方は整えなくていい。</li>
+  <li>返事を読んで、違えば「違う」と返す。（返し方は、LINEで順にお届けします）</li>
+</ol>
+
+<h3>コピペ用（そのまま貼る）</h3>
+<div class="code"><pre>理想：
+現状：
+どうする？：</pre><button class="copy" type="button">コピー</button></div>
+<ul class="tips">
+  <li><strong>理想</strong>　こうなりたい。こうなってほしい。「もう少し〜したい」「〜が減ってほしい」くらいでいい。理由まで書けなくていい。</li>
+  <li><strong>現状</strong>　今、こうなっている。困っていること、やってみたこと、わかっていないこと。「原因はわからない」も現状のうち。</li>
+  <li><strong>どうする？</strong>　AIと、まず何をするか。最終的な答えを決める欄ではない。迷ったら「まず整理して」。</li>
+</ul>
+
+<h3>決まっていないときの書き方（例）</h3>
+<p>雑でいい、の見本です。</p>
+<div class="code"><pre>理想：もう少し仕事を楽にしたい。
+現状：最近ずっと忙しい。でも、何が原因なのかはよくわからない。
+どうする？：まず整理して。</pre><button class="copy" type="button">コピー</button></div>
+<p>これだけで、AIは「何が忙しさを作っているか」を聞き返してきます。そこから会話が始まります。</p>
+
+<h3>「どうする？」に入れる言葉の例</h3>
+<div class="table-wrap"><table>
+  <tr><th>したいこと</th><th>書く言葉</th></tr>
+  <tr><td>頭の中を出したい</td><td>まず整理して</td></tr>
+  <tr><td>自分でも説明できない</td><td>必要なことを質問して</td></tr>
+  <tr><td>方向を決めたい</td><td>方向性を一緒に整理して</td></tr>
+  <tr><td>決めるための材料がほしい</td><td>判断するためのポイントを整理して</td></tr>
+  <tr><td>書く前に考えたい</td><td>相手に何を伝える必要があるか整理して</td></tr>
+  <tr><td>案がほしい</td><td>現実的な案を3つ出して</td></tr>
+  <tr><td>わからないことがある</td><td>一般的にはどうしているか調べて</td></tr>
+</table></div>
+
+<h3>貼ったあと</h3>
+<p>返事が来たら、正しいかどうかより「自分の言いたかったことと合っているか」を見る。</p>
+<p>合っていなければ、「そこじゃない」「もう少しこういう感じ」と返す。<br>AIは怒りません。往復するほど、自分の考えがはっきりしてきます。</p>
+
+
+<section class="end">
+  <p><strong>この3行の考え方を、1冊にまとめています</strong></p>
+  <p>『AIは、3行でいい。』（渡邉ゆうじ）では、なぜ3行で足りるのか、返事がずれたときにどう続けるかを、実際のやり取りと一緒に書いています。</p>
+  <a class="line-btn" style="background:var(--accent)" data-goatcounter-click="sheet-amazon" data-goatcounter-title="実践シート Amazonボタン" href="https://amzn.asia/d/0crxcLc5" target="_blank" rel="noopener">Amazonで見る（Kindle版）</a>
+</section>
+
+<p class="closing">決まっていなくていい。<br>うまく言えないまま、話していい。</p>
+
+<footer>
+  <p>渡邉ゆうじ ／ <a href="/">くじらAIワークス</a></p>
+  <p>仕事にAIを取り入れるご相談は、<a data-goatcounter-click="sheet-form" data-goatcounter-title="実践シート 相談フォーム" href="https://forms.gle/tMsSApwWJD9jxgiY7" target="_blank" rel="noopener">相談フォーム</a>から受け付けています。</p>
+</footer>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var text = btn.parentElement.querySelector('pre').innerText;
+    var done = function () {
+      btn.textContent = 'コピーしました'; btn.classList.add('done');
+      setTimeout(function () { btn.textContent = 'コピー'; btn.classList.remove('done'); }, 1600);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done);
+    } else {
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
+    }
+  });
+});
+</script>
+</body>
+</html>
