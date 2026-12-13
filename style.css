@@ -857,3 +857,12 @@ img { max-width: 100%; }
   .footer-inner { display: block; }
   .copyright { text-align: left; margin-top: 18px !important; }
 }
+
+/* 仕事への思い（#philosophy・2026-12-14） */
+#philosophy { background: #f6f4ef; color: #26383b; }
+#philosophy .philosophy-copy { max-width: 42rem; margin-inline: auto; font-size: 1rem; line-height: 2; overflow-wrap: anywhere; }
+#philosophy .philosophy-copy p { margin: 0 0 1.4em; }
+#philosophy .philosophy-signature { text-align: right; font-weight: 600; }
+#philosophy .section-heading h2 { letter-spacing: .04em; }
+@media (max-width: 640px) { #philosophy .philosophy-copy { line-height: 1.9; } }
+.hero h1 em, .hero .eyebrow { word-break: keep-all; }
