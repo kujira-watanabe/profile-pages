@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://kujiraaiworks.com/philosophy/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://kujiraaiworks.com/legal/tokushoho/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

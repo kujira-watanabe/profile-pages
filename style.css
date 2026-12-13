@@ -868,3 +868,5 @@ img { max-width: 100%; }
 .hero h1 em, .hero .eyebrow { word-break: keep-all; }
 .profile-body blockquote .profile-quote-note { margin: 14px 0 0; font-family: var(--sans, inherit); font-size: 14px; line-height: 1.8; color: var(--muted, #5b6b6e); }
 .profile-body blockquote + .profile-award { margin-top: 32px; }
+#philosophy .philosophy-more { margin: 2em 0 0; text-align: right; font-size: .95rem; }
+#philosophy .philosophy-more a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }

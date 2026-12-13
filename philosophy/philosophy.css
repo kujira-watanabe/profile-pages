@@ -1,0 +1,28 @@
+/* 僕が大切にしていること（/philosophy/・2026-12-14） */
+.page-philosophy { background: #f6f4ef; color: #26383b; }
+.essay { max-width: 720px; margin: 0 auto; padding: 88px 24px 96px; }
+.essay-head { text-align: center; margin-bottom: 72px; }
+.essay-head .eyebrow { margin: 0 0 18px; }
+.essay-head h1 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 5vw, 40px); line-height: 1.5; letter-spacing: .05em; color: var(--ink); }
+.essay-author { margin: 22px 0 0; font-family: var(--serif); font-size: 15px; letter-spacing: .2em; color: var(--muted); }
+.essay-body { font-size: 17px; line-height: 2.05; overflow-wrap: anywhere; }
+.essay-body p { margin: 0 0 1.5em; }
+.essay-chapter { margin-top: 80px; }
+.essay-chapter:first-child { margin-top: 0; }
+.essay-chapter h2 { margin: 0 0 36px; padding-bottom: 18px; border-bottom: 1px solid var(--line); font-family: var(--serif); font-weight: 600; font-size: clamp(20px, 3.2vw, 24px); line-height: 1.6; letter-spacing: .04em; color: var(--ink); }
+.essay-num { display: block; margin-bottom: 6px; font-family: var(--serif); font-size: 13px; letter-spacing: .2em; color: #b08a5a; }
+.essay-body .essay-voice { margin: 0 0 1.2em; padding-left: 1.2em; border-left: 2px solid #d9c6a8; font-family: var(--serif); color: var(--ink); }
+.essay-signature { margin-top: 72px !important; text-align: right; font-family: var(--serif); font-weight: 600; letter-spacing: .15em; }
+.essay-end { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; margin-top: 96px; padding-top: 40px; border-top: 1px solid var(--line); font-size: 15px; }
+.essay-end a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+.essay-end a:hover, .essay-end a:focus-visible { border-bottom-color: currentColor; }
+.essay-end a::after { content: " →"; }
+.global-nav a[aria-current="page"] { color: var(--accent); }
+@media (max-width: 640px) {
+  .essay { padding: 56px 20px 72px; }
+  .essay-head { margin-bottom: 52px; }
+  .essay-body { font-size: 16px; line-height: 1.95; }
+  .essay-chapter { margin-top: 60px; }
+  .essay-chapter h2 { margin-bottom: 28px; }
+  .essay-end { flex-direction: column; align-items: center; }
+}
