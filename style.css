@@ -870,3 +870,5 @@ img { max-width: 100%; }
 .profile-body blockquote + .profile-award { margin-top: 32px; }
 #philosophy .philosophy-more { margin: 2em 0 0; text-align: right; font-size: .95rem; }
 #philosophy .philosophy-more a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.tech-groups p { color: var(--ink); }
+.tech-groups .tech-tools { margin-top: 12px; color: var(--muted); font-size: 12px; letter-spacing: .02em; }
