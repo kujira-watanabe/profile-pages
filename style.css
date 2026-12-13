@@ -866,3 +866,5 @@ img { max-width: 100%; }
 #philosophy .section-heading h2 { letter-spacing: .04em; }
 @media (max-width: 640px) { #philosophy .philosophy-copy { line-height: 1.9; } }
 .hero h1 em, .hero .eyebrow { word-break: keep-all; }
+.profile-body blockquote .profile-quote-note { margin: 14px 0 0; font-family: var(--sans, inherit); font-size: 14px; line-height: 1.8; color: var(--muted, #5b6b6e); }
+.profile-body blockquote + .profile-award { margin-top: 32px; }
