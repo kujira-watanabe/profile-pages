@@ -702,9 +702,8 @@ img { max-width: 100%; }
 .contact-box p { color: #53676f; font-size: 14px; }
 .contact-for { margin-top: 26px; max-width: 760px; }
 .contact-limit { margin: 0 0 14px; font-weight: 700; color: var(--deep); }
-.contact-for-title { margin: 0 0 6px; font-weight: 700; }
-.contact-for ul { margin: 0; padding-left: 1.3em; }
-.contact-for li { margin: 4px 0; line-height: 1.7; }
+.contact-check { margin: 0 0 12px; line-height: 1.8; }
+.contact-for-title { margin: 16px 0 0; font-weight: 700; }
 
 .site-footer { background: var(--deep); color: white; padding: 34px 0; }
 .footer-inner {
