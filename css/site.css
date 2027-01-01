@@ -240,3 +240,7 @@ main .tenactions a,main nav a{white-space:nowrap}
 @media(max-width:600px){.cs{grid-template-columns:1fr;gap:10px}#cases .cs article{display:grid;grid-template-columns:28% 1fr}.cs article>img,.cs-ic{height:100%;min-height:112px}.cs-ic .icon14{width:46px}.cs article>div{padding:12px 14px}#cases .cs h3{font-size:16px}#cases .cs article p{font-size:13px}.ex-lead{font-size:15px}.ex-note{font-size:13px}}
 [hidden]{display:none!important}
 #cases .cs article>img{margin:0}
+
+/* 個人ページ：個別相談の例 */
+.asks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0 18px}.asks article{background:#fff;border:1px solid #dbe5e4;border-radius:18px;padding:26px 24px;display:flex;flex-direction:column}.asks h3{font-size:20px;line-height:1.6;margin:0 0 18px}.asks small{color:#086862;font-weight:700;font-size:13px}.asks p{font-size:15px;line-height:1.8;margin:4px 0 18px;flex:1}.asks b{font-size:16px;margin-top:4px}.asknote{font-size:13px;color:#426377;margin:0 0 22px}
+@media(max-width:850px){.asks{grid-template-columns:1fr;gap:12px}.asks article{padding:20px}.asks h3{font-size:18px;margin-bottom:12px}.asks p{margin-bottom:12px}}

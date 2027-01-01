@@ -69,6 +69,5 @@ document.querySelectorAll('[data-tags]').forEach(x=>x.hidden=k!=='all'&&!x.datas
 filterWorks(find('[data-start]')?.dataset.start||'all')
 document.querySelectorAll('[data-filter]').forEach(x=>x.onclick=()=>filterWorks(x.dataset.filter))
 if(find('[data-business]'))find('[data-business]').onclick=()=>filterWorks('biz')
-if(find('#fix'))find('#fix').onclick=()=>{find('#fixed').hidden=!find('#fixed').hidden;find('#fix').textContent=find('#fixed').hidden?'提案と決定を分ける →':'もう一度試す ↻'}
 let alt=false
 if(find('#swap'))find('#swap').onclick=()=>{alt=!alt;find('#vmemo').textContent=alt?'金曜までに佐藤さんが撮影。配信日は次に決める。':'原稿は田中さん、木曜まで。写真は次回相談。';find('#vout span').textContent=alt?'撮影　佐藤さん・金曜':'原稿作成　田中さん・木曜';find('#vout div:last-child span').textContent=alt?'配信日':'写真の変更'}
